@@ -34,7 +34,7 @@ It supports:
 
 
 🚀 Installation
-git clone https://github.com/YOUR_USERNAME/sql-injection-scanner.git
+git clone https://github.com/Klodi666/SQLscan
 cd sqlscan.py
 
 1.Scan Single URL
