@@ -1,0 +1,78 @@
+# 🔍 Ethical SQL Injection Scanner
+
+A simple, menu-driven Python tool for **ethically** detecting potential SQL Injection vulnerabilities in web applications.
+
+It supports:
+- Single URL scanning
+- Bulk scanning from a TXT file (with **real-time POSITIVE / NEGATIVE** results)
+- Basic crawling mode
+- Error-based, Boolean-based, and Time-based detection techniques
+- Clear real-time feedback for every site
+
+**Important**: This tool is designed for **educational purposes**, security testing on **your own applications**, or authorized penetration testing only. Unauthorized scanning is illegal.
+
+## ✨ Features
+
+- User-friendly numbered menu interface
+- Real-time results when scanning multiple URLs:
+  - ✅ **[POSITIVE]** → Vulnerable to SQL Injection
+  - ❌ **[NEGATIVE]** → Not vulnerable / Safe
+- Tests one parameter at a time (low noise)
+- Supports GET parameters
+- Delay control (stealth / rate limiting)
+- Re-testing to reduce false positives
+- Full logging (`sql_scanner.log`)
+- JSON report export
+- Session handling ready (cookies can be added easily)
+
+## 🛠️ Requirements
+
+- Python 3.8 or higher
+- Required libraries:
+  ```bash
+  pip install requests beautifulsoup4
+
+
+🚀 Installation
+
+Clone the repository:Bashgit clone https://github.com/YOUR_USERNAME/sql-injection-scanner.git
+cd sql-injection-scanner
+Install dependencies:Bashpip install requests beautifulsoup4
+
+📖 Usage
+Run the scanner:
+Bashpython sql_scanner_menu.py
+Menu Options:
+
+Scan Single URL
+Test one target (e.g. https://example.com/page?id=1)
+Scan Multiple URLs from TXT file ← Recommended for bulk
+Create a sites.txt file with one URL per line, then select option 2.
+Scan Single URL + Auto Crawl
+Basic link and form discovery (experimental)
+Exit
+
+
+Only use this tool on websites you own or have explicit written permission to test.
+Unauthorized scanning of third-party websites is illegal and against the law in most countries.
+This tool does not exploit vulnerabilities — it only detects potential issues.
+
+📊 How It Works
+The scanner uses safe, non-destructive techniques:
+
+Error-based: Looks for database error messages
+Boolean-based: Compares true/false response behavior
+Time-based: Detects delays from sleep payloads
+
+It compares baseline responses with injected ones and re-tests suspicious findings.
+🛡️ Future Improvements (Roadmap)
+
+Full POST form and JSON support
+Better crawling engine
+Colored terminal output
+Authentication (login + cookies)
+HTML/PDF report
+WAF bypass techniques (ethical only)
+
+📝 License
+This project is licensed under the MIT License — see the LICENSE file for details.
